@@ -132,7 +132,7 @@ limit it using `extends`.  You can learn more about this difference between a
 
 ##### indexes
 
-keyof `DatabaseRecord`[]
+(keyof `DatabaseRecord`)[]
 
 #### Returns
 

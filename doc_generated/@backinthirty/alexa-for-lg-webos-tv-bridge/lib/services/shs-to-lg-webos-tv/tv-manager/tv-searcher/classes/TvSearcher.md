@@ -962,15 +962,12 @@ Returns a disposable so that it may be unsubscribed from more easily.
 import { addAbortListener } from 'node:events';
 
 function example(signal) {
-  let disposable;
-  try {
-    signal.addEventListener('abort', (e) => e.stopImmediatePropagation());
-    disposable = addAbortListener(signal, (e) => {
-      // Do something when signal is aborted.
-    });
-  } finally {
-    disposable?.[Symbol.dispose]();
-  }
+  signal.addEventListener('abort', (e) => e.stopImmediatePropagation());
+  // addAbortListener() returns a disposable, so the `using` keyword ensures
+  // the abort listener is automatically removed when this scope exits.
+  using _ = addAbortListener(signal, (e) => {
+    // Do something when signal is aborted.
+  });
 }
 ```
 
@@ -1113,49 +1110,73 @@ v19.9.0
 
 ***
 
-### ~~listenerCount()~~
+### listenerCount()
+
+#### Call Signature
 
 > `static` **listenerCount**(`emitter`, `eventName`): `number`
 
-A class method that returns the number of listeners for the given `eventName` registered on the given `emitter`.
+Returns the number of registered listeners for the event named `eventName`.
 
-```js
-import { EventEmitter, listenerCount } from 'node:events';
+For `EventEmitter`s this behaves exactly the same as calling `.listenerCount`
+on the emitter.
 
-const myEmitter = new EventEmitter();
-myEmitter.on('event', () => {});
-myEmitter.on('event', () => {});
-console.log(listenerCount(myEmitter, 'event'));
-// Prints: 2
-```
+For `EventTarget`s this is the only way to obtain the listener count. This can
+be useful for debugging and diagnostic purposes.
 
-#### Parameters
+##### Parameters
 
-##### emitter
+###### emitter
 
 `EventEmitter`
 
-The emitter to query
-
-##### eventName
+###### eventName
 
 `string` \| `symbol`
 
-The event name
-
-#### Returns
+##### Returns
 
 `number`
 
-#### Since
+##### Since
 
 v0.9.12
 
-#### Deprecated
+##### Inherited from
 
-Since v3.2.0 - Use `listenerCount` instead.
+`EventEmitter.listenerCount`
 
-#### Inherited from
+#### Call Signature
+
+> `static` **listenerCount**(`emitter`, `eventName`): `number`
+
+Returns the number of registered listeners for the event named `eventName`.
+
+For `EventEmitter`s this behaves exactly the same as calling `.listenerCount`
+on the emitter.
+
+For `EventTarget`s this is the only way to obtain the listener count. This can
+be useful for debugging and diagnostic purposes.
+
+##### Parameters
+
+###### emitter
+
+`EventTarget`
+
+###### eventName
+
+`string`
+
+##### Returns
+
+`number`
+
+##### Since
+
+v0.9.12
+
+##### Inherited from
 
 `EventEmitter.listenerCount`
 

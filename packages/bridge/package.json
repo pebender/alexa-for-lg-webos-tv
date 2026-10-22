@@ -25,7 +25,7 @@
   "dependencies": {
     "@backinthirty/alexa-for-lg-webos-tv-common": "*",
     "async-mutex": "0.5.0",
-    "express": "5.2.1",
+    "express": "5.3.0",
     "jose-node-cjs-runtime": "5.10.0",
     "lgtv2": "1.6.3",
     "@seald-io/nedb": "4.1.2",
@@ -37,7 +37,7 @@
   },
   "devDependencies": {
     "@types/express": "5.0.6",
-    "@types/node": "24.13.3",
+    "@types/node": "24.19.2",
     "@types/wake_on_lan": "0.0.33",
     "@types/xml2js": "0.4.14"
   },
